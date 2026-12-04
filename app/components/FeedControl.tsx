@@ -20,7 +20,7 @@ function FeedIcon({ name }: { name: FeedIconName }) {
     random: dice,
     reshuffle: <><g transform="translate(5 5) scale(.68)">{dice}</g><path d="M6 9a12 12 0 0 1 21 6M6 9V3m0 6h6M26 23A12 12 0 0 1 5 17m21 6v6m0-6h-6" /></>,
   };
-  return <svg aria-hidden="true" viewBox="0 0 32 32" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{shapes[name]}</svg>;
+  return <svg aria-hidden="true" viewBox="0 0 32 32" className="size-5 shrink-0 sm:size-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{shapes[name]}</svg>;
 }
 
 export default function FeedControl({ icon, label, selected, count, onClick }: {
@@ -33,11 +33,11 @@ export default function FeedControl({ icon, label, selected, count, onClick }: {
   const color = icon === 'favorites' ? 'text-amber-600' : icon === 'list' ? 'text-sky-600' : icon === 'order' ? 'text-teal-600' : 'text-violet-600';
   return (
     <button type="button" aria-label={count === undefined ? label : `${label} ${count}`} aria-pressed={selected} title={label} onClick={onClick}
-      className={`relative flex min-h-20 min-w-20 flex-col items-center justify-center gap-1 rounded-2xl border-2 px-3 py-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 active:scale-95 ${selected ? 'border-current bg-white shadow-sm' : 'border-transparent bg-white/60 hover:bg-white'} ${color}`}>
+      className={`relative flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl border-2 px-2 py-1.5 sm:min-h-20 sm:min-w-20 sm:flex-col sm:gap-1 sm:rounded-2xl sm:px-3 sm:py-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 active:scale-95 ${selected ? 'border-current bg-white shadow-sm' : 'border-transparent bg-white/60 hover:bg-white'} ${color}`}>
       <FeedIcon name={icon} />
       <span className="whitespace-nowrap text-xs font-medium text-slate-700">{label}</span>
-      {count !== undefined ? <span aria-hidden="true" className="absolute -right-1 -top-1 min-w-5 rounded-full bg-amber-100 px-1 text-xs font-bold text-amber-800">{count}</span> : null}
-      {selected ? <span aria-hidden="true" className="absolute -left-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-current"><svg viewBox="0 0 16 16" className="h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m3 8 3 3 7-7" /></svg></span> : null}
+      {count !== undefined ? <span aria-hidden="true" className="min-w-5 sm:absolute sm:-right-1 sm:-top-1 rounded-full bg-amber-100 px-1 text-xs font-bold text-amber-800">{count}</span> : null}
+      {selected ? <span aria-hidden="true" className="hidden h-5 w-5 sm:absolute sm:-left-1 sm:-top-1 sm:flex items-center justify-center rounded-full bg-current"><svg viewBox="0 0 16 16" className="h-3 w-3 text-white" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m3 8 3 3 7-7" /></svg></span> : null}
     </button>
   );
 }

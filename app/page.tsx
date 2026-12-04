@@ -293,14 +293,14 @@ export default function Home() {
 
         <section className="px-4 pb-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-6xl">
-            <div ref={feedTopRef} className="mb-5 flex scroll-mt-4 flex-wrap items-center justify-between gap-3">
-              <div className="flex gap-2 rounded-[1.5rem] bg-slate-100/80 p-2" role="group" aria-label="Content view">
+            <div ref={feedTopRef} className="mb-5 grid scroll-mt-4 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
+              <div className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-100/80 p-1 sm:flex sm:gap-2 sm:rounded-[1.5rem] sm:p-2" role="group" aria-label="Content view">
                 <FeedControl icon="list" label="List" selected={view === 'list'} onClick={() => setView('list')} />
                 <FeedControl icon="favorites" label="Favorites" count={favorites.length} selected={view === 'favorites'} onClick={() => setView('favorites')} />
               </div>
               {view === 'list' ? (
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex gap-2 rounded-[1.5rem] bg-slate-100/80 p-2" role="group" aria-label="Browsing order">
+                <div className="grid gap-2 sm:flex sm:flex-wrap sm:items-center">
+                  <div className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-100/80 p-1 sm:flex sm:gap-2 sm:rounded-[1.5rem] sm:p-2" role="group" aria-label="Browsing order">
                     <FeedControl icon="order" label="In order" selected={randomSeed === null} onClick={() => setRandomSeed(null)} />
                     <FeedControl icon="random" label="Random" selected={randomSeed !== null} onClick={() => { if (randomSeed === null) shuffleFeed(); }} />
                   </div>
